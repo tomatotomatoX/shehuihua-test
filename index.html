@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>社会化成熟度深度评估 · 24题场景版</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <!-- ==================== 首页 ==================== -->
+    <section id="homeView" class="fade-in">
+      <div class="card hero-block">
+        <span class="eyebrow">✨ 2026 小红书热议 · 原创场景测评</span>
+        <h1 class="hero-title">社会化成熟度 · 深度评估</h1>
+        <p class="hero-sub">
+          看透规则不等于变得市侩——测测你在职场博弈、人情潜台词与自我边界之间，到底修炼到了第几层？
+        </p>
+
+        <div class="meta-strip">
+          <div class="meta-pill">
+            <strong>24 题</strong>
+            <span>真实修罗场</span>
+          </div>
+          <div class="meta-pill">
+            <strong>6 维度</strong>
+            <span>深度雷达建模</span>
+          </div>
+          <div class="meta-pill">
+            <strong>5 重图</strong>
+            <span>全免费无套路</span>
+          </div>
+        </div>
+
+        <div id="dimPreviewGrid" class="dim-preview-grid"></div>
+
+        <div class="teaser-box">
+          <strong>📊 评估完成后立即生成完整深度视觉报告</strong>
+          包含：成熟度仪表盘 &amp; 速览画像 · 3 张核心破局决策卡 · 六维能力雷达图 + 渐变排行条 · 社会化风格四象限坐标 · 四大修罗场适应力 · 主我/客我内耗图谱，支持一键保存小红书分享长图。
+        </div>
+
+        <div class="btn-stack">
+          <button id="resumeDraftBtn" class="btn btn-primary hidden" type="button">继续未完成的答题</button>
+          <button id="startBtn" class="btn btn-accent" type="button">立即开始 24 题场景评估</button>
+          <button id="viewHistoryBtn" class="btn btn-outline hidden" type="button">查看上次评估报告</button>
+        </div>
+
+        <div class="home-foot">全程约 3–5 分钟 · 纯本地离线计算 · 无广告无付费墙 · 仅供自我觉察参考</div>
+      </div>
+    </section>
+
+    <!-- ==================== 答题页 ==================== -->
+    <section id="quizView" class="hidden">
+      <div class="card" id="quizCard">
+        <div class="quiz-topbar">
+          <button id="backHomeBtn" class="copy-btn" type="button">← 暂存并返回</button>
+          <span class="quiz-counter" id="quizCounter">1 / 24</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+
+        <div class="q-tags" id="qTags"></div>
+        <h2 class="q-title" id="qTitle">题目加载中...</h2>
+        <div class="options-list" id="optionsList"></div>
+
+        <div class="quiz-nav">
+          <button id="prevBtn" class="btn btn-outline" type="button">上一题</button>
+          <button id="nextBtn" class="btn btn-primary" type="button">下一题</button>
+        </div>
+        <div class="quiz-tip">请凭当下最真实的本能反应选择（进度自动保存，支持键盘 1–4 快捷作答）</div>
+      </div>
+    </section>
+
+    <!-- ==================== 结果报告页 ==================== -->
+    <section id="resultView" class="hidden">
+      <div class="result-header-actions">
+        <span id="deltaBadge" class="delta-badge hidden"></span>
+        <div style="margin-left:auto; display:flex; gap:8px;">
+          <button id="shareTopBtn" class="btn btn-accent btn-sm" type="button">📸 生成分享长图</button>
+          <button id="retakeTopBtn" class="btn btn-outline btn-sm" type="button">重新测试</button>
+        </div>
+      </div>
+
+      <!-- 首屏：图 1 总分仪表盘 + 5段位阶梯 + 3秒速览画像框 -->
+      <div class="card">
+        <div class="gauge-wrap">
+          <canvas id="gaugeCanvas"></canvas>
+          <div id="tierLadder" class="tier-ladder"></div>
+          <div id="quickScanBox" class="quick-scan-box"></div>
+        </div>
+      </div>
+
+      <!-- 三张核心破局诊断卡（最先被看见的王牌 / 最易吃亏环节 / 本周最小阻力主线） -->
+      <div id="decisionStack" class="decision-stack"></div>
+
+      <!-- 图 2：六维社会化能力雷达图 + 渐变条对比 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">🕸️ 六维社会化能力雷达 &amp; 排行</h3>
+          <span class="sec-sub">对比同龄基准线</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="radarCanvas"></canvas>
+        </div>
+        <div class="chart-legend-inline">
+          <span><i class="leg-swatch solid"></i>你的六维得分</span>
+          <span><i class="leg-swatch dashed"></i>同龄人群均值（竖线）</span>
+        </div>
+        <div id="dimBarsList" class="dim-bars-list"></div>
+      </div>
+
+      <!-- 深度人格解剖室（综合评价 -> 隐性心理机制 -> 高频行为切片 -> 破局微习惯） -->
+      <div class="card archetype-hero" id="archetypeCard"></div>
+
+      <!-- 图 3：社会化风格四象限坐标图 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">🧭 社会化风格四象限坐标</h3>
+          <span class="sec-sub">世故规则 × 自我边界</span>
+        </div>
+        <div class="canvas-box">
+          <canvas id="quadrantCanvas"></canvas>
+        </div>
+        <div id="quadrantNote" class="quad-note"></div>
+      </div>
+
+      <!-- 图 4：四大高频修罗场胜率 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">🎯 四大高频修罗场适应力</h3>
+          <span class="sec-sub">看你在哪类局最容易掉坑</span>
+        </div>
+        <div id="sceneBarsBox"></div>
+      </div>
+
+      <!-- 图 5：主我 vs 客我平衡 & 内耗诊断 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">⚖️ 主我 vs 客我 · 心理耗能图谱</h3>
+          <span class="sec-sub">区分「低社会化」与「过度社会化疲惫」</span>
+        </div>
+        <div id="balancePanel"></div>
+      </div>
+
+      <!-- 六维逐项深度拆解 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">🔍 六大维度逐项拆解</h3>
+          <span class="sec-sub">由强到弱排序</span>
+        </div>
+        <div id="dimBreakdownBox"></div>
+      </div>
+
+      <!-- 专属高情商回话剧本 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">💬 专属体面回话剧本（一键复制）</h3>
+          <span class="sec-sub">针对你的短板定制</span>
+        </div>
+        <div id="scriptsBox"></div>
+      </div>
+
+      <!-- 14天行动计划 -->
+      <div class="card">
+        <div class="sec-head">
+          <h3 class="sec-title">🗓️ 14 天轻量社会化升级清单</h3>
+          <span class="sec-sub">低压力可执行</span>
+        </div>
+        <div id="planBox"></div>
+      </div>
+
+      <!-- 底部社交分享卡 -->
+      <div class="card">
+        <div class="share-box-label">SHARE YOUR RESULT</div>
+        <div class="share-box-title">这份结果有点准，发给朋友测测看</div>
+        <p class="share-box-desc">一键生成 3:5 小红书高清结果图，或复制现成晒图文案与朋友对比画像。</p>
+        <div class="share-grid">
+          <button id="shareBottomBtn" class="btn btn-accent" type="button">📸 生成分享长图</button>
+          <button id="copyShareTextBtn" class="btn btn-primary" type="button">✍️ 复制晒图文案</button>
+        </div>
+        <button id="retakeBottomBtn" class="btn btn-outline" type="button">再测一次 · 刷新评估</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- 海报预览弹窗 -->
+  <div id="posterModal" class="modal-backdrop hidden" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h3>📸 你的社会化评估分享长图</h3>
+        <button id="closeModalBtn" class="modal-close" type="button" aria-label="关闭">&times;</button>
+      </div>
+      <div class="modal-body">
+        <img id="posterPreviewImg" class="poster-img" alt="社会化成熟度测试结果分享长图">
+        <p style="font-size:12px; color:#64748B; margin:10px 0 0;">手机端可长按上方图片保存，电脑端点击下方按钮直接下载高清 PNG。</p>
+      </div>
+      <div class="modal-foot">
+        <button id="downloadPosterBtn" class="btn btn-accent" type="button">下载高清 PNG 图片</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="./questions.js"></script>
+  <script src="./report.js"></script>
+  <script src="./charts.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
