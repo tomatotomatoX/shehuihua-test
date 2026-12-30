@@ -1172,6 +1172,14 @@ html, body {
   margin-bottom: 10px;
 }
 
+.result-footer-note {
+  margin: 14px 6px 0;
+  text-align: center;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--ink-3);
+}
+
 /* Share Modal */
 .modal-backdrop {
   position: fixed;
