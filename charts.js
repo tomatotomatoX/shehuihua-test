@@ -558,12 +558,10 @@
     ctx.textBaseline = 'middle';
     ctx.fillText('社会化成熟度 · 24题场景评估', 38 + 126, 56);
 
-    const d = new Date(result.createdAt);
-    const dateStr = d.getFullYear() + '.' + String(d.getMonth() + 1).padStart(2, '0') + '.' + String(d.getDate()).padStart(2, '0');
     ctx.textAlign = 'right';
     ctx.fillStyle = '#94A3B8';
-    ctx.font = '600 18px -apple-system, sans-serif';
-    ctx.fillText(dateStr, W - 38, 56);
+    ctx.font = '600 17px -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif';
+    ctx.fillText('深度评估报告', W - 38, 56);
 
     // Card 1: Hero Summary (y: 92..446, height 354) - strictly separated left/right columns!
     roundRectPath(ctx, 36, 92, W - 72, 354, 24);
