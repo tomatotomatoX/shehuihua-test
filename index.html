@@ -39,13 +39,30 @@
           包含：成熟度仪表盘 &amp; 速览画像 · 3 张核心破局决策卡 · 六维能力雷达图 + 渐变排行条 · 社会化风格四象限坐标 · 四大修罗场适应力 · 主我/客我内耗图谱，支持一键保存小红书分享长图。
         </div>
 
+        <div id="accessGateBox" class="access-gate">
+          <label for="accessCodeInput" class="access-label">🔐 请输入访问码开启测试</label>
+          <input
+            id="accessCodeInput"
+            class="access-input"
+            type="text"
+            inputmode="numeric"
+            placeholder="请输入访问码"
+            autocomplete="off"
+            autocorrect="off"
+            spellcheck="false"
+            enterkeyhint="go"
+          >
+          <div id="accessError" class="access-error hidden" role="alert"></div>
+        </div>
+        <div id="accessUnlockedPill" class="access-unlocked hidden">✅ 本机已验证访问码，可直接开始或查看报告</div>
+
         <div class="btn-stack">
           <button id="resumeDraftBtn" class="btn btn-primary hidden" type="button">继续未完成的答题</button>
-          <button id="startBtn" class="btn btn-accent" type="button">立即开始 24 题场景评估</button>
+          <button id="startBtn" class="btn btn-accent" type="button">验证并开始 24 题场景评估</button>
           <button id="viewHistoryBtn" class="btn btn-outline hidden" type="button">查看上次评估报告</button>
         </div>
 
-        <div class="home-foot">全程约 3–5 分钟 · 纯本地离线计算 · 无广告无付费墙 · 仅供自我觉察参考</div>
+        <div class="home-foot">全程约 3–5 分钟 · 纯本地离线计算 · 仅供自我觉察参考</div>
       </div>
     </section>
 
