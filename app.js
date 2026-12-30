@@ -3,6 +3,8 @@
 
   const STORAGE_KEY = 'socialization_test_v1_history';
   const DRAFT_KEY = 'socialization_test_v1_draft';
+  const ACCESS_KEY = 'socialization_test_v1_access_174';
+  const VALID_ACCESS_CODE = '174';
   const LETTERS = ['A', 'B', 'C', 'D'];
 
   const state = {
@@ -117,6 +119,59 @@
     window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
+  function isUnlocked() {
+    try {
+      return localStorage.getItem(ACCESS_KEY) === '1';
+    } catch (e) {
+      return state._memUnlocked === true;
+    }
+  }
+
+  function markUnlocked() {
+    state._memUnlocked = true;
+    try {
+      localStorage.setItem(ACCESS_KEY, '1');
+    } catch (e) {}
+  }
+
+  function normalizeAccessCode(val) {
+    let s = String(val || '');
+    if (typeof s.normalize === 'function') s = s.normalize('NFKC');
+    return s.trim();
+  }
+
+  function showAccessError(msg) {
+    const errEl = $('accessError');
+    const ipt = $('accessCodeInput');
+    errEl.textContent = msg;
+    errEl.classList.remove('hidden');
+    ipt.classList.remove('shake');
+    void ipt.offsetWidth;
+    ipt.classList.add('shake');
+    ipt.focus();
+  }
+
+  function clearAccessError() {
+    $('accessError').classList.add('hidden');
+    $('accessError').textContent = '';
+  }
+
+  function verifyAccessCode() {
+    if (isUnlocked()) return true;
+    const raw = normalizeAccessCode($('accessCodeInput').value);
+    if (!raw) {
+      showAccessError('请先输入访问码再开始评估');
+      return false;
+    }
+    if (raw !== VALID_ACCESS_CODE) {
+      showAccessError('访问码不正确，请核对后重新输入');
+      return false;
+    }
+    clearAccessError();
+    markUnlocked();
+    return true;
+  }
+
   function renderHome() {
     const { DIMENSIONS } = global.SocialTest;
     $('dimPreviewGrid').innerHTML = DIMENSIONS.map(d =>
@@ -129,9 +184,15 @@
       '</div>'
     ).join('');
 
+    const unlocked = isUnlocked();
+    $('accessGateBox').classList.toggle('hidden', unlocked);
+    $('accessUnlockedPill').classList.toggle('hidden', !unlocked);
+    $('startBtn').textContent = unlocked ? '立即开始 24 题场景评估' : '验证并开始 24 题场景评估';
+    if (!unlocked) clearAccessError();
+
     const draft = loadDraft();
     const resumeBtn = $('resumeDraftBtn');
-    if (draft) {
+    if (unlocked && draft) {
       const answered = Object.keys(draft.answers).length;
       resumeBtn.classList.remove('hidden');
       resumeBtn.textContent = '继续未完成的答题（已答 ' + answered + ' / 24 题）';
@@ -141,7 +202,7 @@
 
     const history = loadHistory();
     const btn = $('viewHistoryBtn');
-    if (history.length > 0 && history[0].answers) {
+    if (unlocked && history.length > 0 && history[0].answers) {
       btn.classList.remove('hidden');
       btn.textContent = '查看上次评估报告（' + history[0].totalScore + '分 · ' + history[0].archetypeTitle.split(' · ')[0] + '）';
     } else {
@@ -150,6 +211,7 @@
   }
 
   function startNewTest() {
+    if (!verifyAccessCode()) return;
     clearTimeout(state.autoTimer);
     state.isFinishing = false;
     clearDraft();
@@ -167,6 +229,7 @@
   }
 
   function resumeDraftTest() {
+    if (!verifyAccessCode()) return;
     const draft = loadDraft();
     if (!draft) {
       startNewTest();
@@ -313,6 +376,7 @@
   }
 
   function openLastHistory() {
+    if (!verifyAccessCode()) return;
     const history = loadHistory();
     if (!history.length || !history[0].answers) return;
     state.answers = Object.assign({}, history[0].answers);
@@ -546,6 +610,13 @@
 
   function bindEvents() {
     $('startBtn').addEventListener('click', startNewTest);
+    $('accessCodeInput').addEventListener('input', clearAccessError);
+    $('accessCodeInput').addEventListener('keydown', function (e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        startNewTest();
+      }
+    });
     $('resumeDraftBtn').addEventListener('click', resumeDraftTest);
     $('viewHistoryBtn').addEventListener('click', openLastHistory);
     $('backHomeBtn').addEventListener('click', () => {
